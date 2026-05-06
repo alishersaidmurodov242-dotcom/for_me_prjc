@@ -1,32 +1,75 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="uz">
 
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Landing</title>
-    <link rel="stylesheet" href="/static/style.css" />
+    <title>O'zbekiston - Bosh Sahifa</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}" />
 </head>
 
-<body>
-    <section class="hero-uzbek" aria-hidden="true">
-        <!-- Background artwork (replace the image with your 8K Uzbek heritage hero asset) -->
-        <div class="hero-uzbek__bg" aria-hidden="true"></div>
+<body class="landing-body">
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="navbar-brand">🇺🇿 O'zbekiston</div>
+        <div class="navbar-links">
+            <a href="{% url 'login' %}" class="btn-nav">Kirish</a>
+            <a href="{% url 'register' %}" class="btn-nav btn-primary">Ro'yxatdan o'tish</a>
+        </div>
+    </nav>
 
-        <!-- Atmospheric cinematic lighting + vignette -->
-        <div class="hero-uzbek__light" aria-hidden="true"></div>
-        <div class="hero-uzbek__vignette" aria-hidden="true"></div>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-background">
+            <img src="https://images.pexels.com/photos/15858432/pexels-photo-15858432.jpeg?cs=srgb&dl=pexels-rescriptt-rescriptt-101153900-15858432.jpg&fm=jpg&w=1920"
+                alt="O'zbekiston" class="hero-image">
+            <div class="hero-overlay"></div>
+        </div>
 
-        <!-- Grain / film texture -->
-        <div class="hero-uzbek__grain" aria-hidden="true"></div>
-
-        <!-- Decorative side objects (optional image-backed layers) -->
-        <div class="hero-uzbek__side hero-uzbek__side--left" aria-hidden="true"></div>
-        <div class="hero-uzbek__side hero-uzbek__side--right" aria-hidden="true"></div>
-
-        <!-- Empty center space for text (intentionally no text/typography/words) -->
-        <div class="hero-uzbek__center" aria-hidden="true"></div>
+        <div class="hero-content">
+            <h1 class="hero-title">O'zbekiston-ga Xush Kelibsiz</h1>
+            <p class="hero-subtitle">Mahsulotlar va xizmatlarning eng yaxshi markazi</p>
+            <div class="hero-buttons">
+                <a href="{% url 'register' %}" class="btn btn-large btn-primary">Boshlash</a>
+                <a href="{% url 'login' %}" class="btn btn-large btn-secondary">Kirish</a>
+            </div>
+        </div>
     </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <h2>Nima uchun biz?</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">⭐</div>
+                    <h3>Sifatli Mahsulotlar</h3>
+                    <p>Eng yaxshi sifatdagi mahsulotlarni tanlang</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🚀</div>
+                    <h3>Tez Etkazib Berish</h3>
+                    <p>Tezkor va ishonchli yetkazib berish xizmatida</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💰</div>
+                    <h3>Arzon Narx</h3>
+                    <p>Bazar narxlaridan arzonroq va foydali</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🤝</div>
+                    <h3>Qo'llab-Quvvatla</h3>
+                    <p>24/7 mijozlar xizmatining yordamida</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2026 O'zbekiston. Barcha huquqlar himoyalangan.</p>
+    </footer>
 </body>
 
 </html>

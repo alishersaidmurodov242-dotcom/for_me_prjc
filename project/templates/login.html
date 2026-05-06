@@ -1,0 +1,41 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kirish</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+
+<body class="auth-body">
+    <div class="auth-container">
+        <div class="auth-card">
+            <div class="auth-header">
+                <h2>Kirish</h2>
+                <p class="nation-banner">🇺🇿 O'zbekiston</p>
+            </div>
+
+            {% if error %}
+            <div class="error-message">{{ error }}</div>
+            {% endif %}
+
+            <form method="POST">
+                {% csrf_token %}
+                <div class="form-group">
+                    <input type="text" name="username" placeholder="Foydalanuvchi nomi" required>
+                </div>
+                <div class="form-group">
+                    <input type="password" name="password" placeholder="Parol" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">Kirish</button>
+            </form>
+
+            <p class="auth-footer">Hisobingiz yo'qmi? <a href="{% url 'register' %}">Ro'yxatdan o'ting</a></p>
+            <a href="{% url 'home' %}" class="back-link">← Bosh sahifaga qaytish</a>
+        </div>
+    </div>
+</body>
+
+</html>
