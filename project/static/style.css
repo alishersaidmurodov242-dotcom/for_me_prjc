@@ -235,3 +235,125 @@ h2 {
     margin-bottom: 20px;
     color: #60a5fa;
 }
+
+.nation-banner {
+    margin: 14px 0 18px;
+    padding: 10px 14px;
+    background: rgba(96, 165, 250, .12);
+    border: 1px solid rgba(96, 165, 250, .35);
+    border-radius: 12px;
+    color: #e2e8f0;
+    font-weight: 700;
+    text-align: center;
+}
+
+/* --- HERO (UZBEK NATIONAL HERITAGE) --- */
+.hero-uzbek {
+    position: relative;
+    min-height: 100vh;
+    width: 100%;
+    overflow: hidden;
+    background: #070b1a;
+}
+
+/* Background artwork layer */
+.hero-uzbek__bg {
+    position: absolute;
+    inset: -5%;
+    background-image:
+        linear-gradient(120deg, rgba(255, 210, 120, 0.18) 0%, rgba(0, 80, 160, 0.05) 35%, rgba(6, 10, 22, 0.15) 100%),
+        radial-gradient(1200px 600px at 40% 35%, rgba(64, 148, 255, 0.25) 0%, rgba(0, 0, 0, 0) 55%),
+        radial-gradient(900px 520px at 70% 60%, rgba(255, 170, 60, 0.18) 0%, rgba(0, 0, 0, 0) 60%),
+        url('/static/uzbek-heritage-hero.jpg');
+
+    background-size: cover;
+    background-position: center;
+    transform: scale(1.06);
+    filter: blur(4px) saturate(1.12) contrast(1.05);
+}
+
+/* Warm golden sunset lighting */
+.hero-uzbek__light {
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(900px 550px at 50% 25%, rgba(255, 195, 90, 0.35) 0%, rgba(255, 195, 90, 0.05) 52%, rgba(0, 0, 0, 0) 70%),
+        linear-gradient(180deg, rgba(9, 16, 40, 0.25) 0%, rgba(0, 0, 0, 0.55) 75%, rgba(0, 0, 0, 0.75) 100%);
+    opacity: 0.95;
+}
+
+/* Vignette for cinematic depth */
+.hero-uzbek__vignette {
+    position: absolute;
+    inset: -2px;
+    background:
+        radial-gradient(closest-side at 50% 45%, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.18) 45%, rgba(0, 0, 0, 0.62) 100%);
+}
+
+/* Film grain */
+.hero-uzbek__grain {
+    position: absolute;
+    inset: 0;
+    background-image: url('/static/film-grain.png');
+    background-size: 320px 320px;
+    opacity: 0.22;
+    mix-blend-mode: overlay;
+    pointer-events: none;
+}
+
+/* Side decorative objects (image-backed layers; provide assets if desired) */
+.hero-uzbek__side {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: min(38vw, 440px);
+    pointer-events: none;
+    opacity: 0.95;
+    filter: saturate(1.05) contrast(1.03);
+}
+
+.hero-uzbek__side--left {
+    left: -5%;
+    background-image:
+        radial-gradient(closest-side at 60% 40%, rgba(80, 160, 255, 0.35) 0%, rgba(0, 0, 0, 0) 60%),
+        url('/static/uzbek-side-left.png');
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+}
+
+.hero-uzbek__side--right {
+    right: -5%;
+    background-image:
+        radial-gradient(closest-side at 40% 35%, rgba(255, 190, 90, 0.28) 0%, rgba(0, 0, 0, 0) 60%),
+        url('/static/uzbek-side-right.png');
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+}
+
+/* Reserved empty center space (no text) */
+.hero-uzbek__center {
+    position: absolute;
+    inset: 18% 24%;
+    border-radius: 26px;
+    background:
+        radial-gradient(closest-side at 50% 45%, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.02) 42%, rgba(0, 0, 0, 0) 70%),
+        linear-gradient(180deg, rgba(255, 215, 150, 0.06) 0%, rgba(0, 0, 0, 0) 60%);
+    backdrop-filter: blur(2px);
+    box-shadow:
+        inset 0 0 0 1px rgba(255, 255, 255, 0.04),
+        0 30px 90px rgba(0, 0, 0, 0.45);
+}
+
+@media (max-width: 900px) {
+    .hero-uzbek__side {
+        width: min(44vw, 380px);
+        opacity: 0.85;
+    }
+
+    .hero-uzbek__center {
+        inset: 20% 10%;
+        border-radius: 18px;
+    }
+}

@@ -18,7 +18,8 @@ def write_db(data):
 def index():
     if session.get("user"):
         return redirect("/dashboard")
-    return redirect("/register")
+    return render_template("landing.html")
+
 
 @app.route("/register")
 def register_page():
