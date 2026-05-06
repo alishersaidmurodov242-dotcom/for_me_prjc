@@ -92,9 +92,15 @@ body {
 }
 
 /* LAYOUT */
+html,
+body {
+    height: 100%;
+}
+
 .layout {
     display: flex;
-    min-height: 100vh;
+    min-height: 100dvh;
+    /* more reliable than 100vh on mobile */
 }
 
 .sidebar {
@@ -136,6 +142,8 @@ body {
 
 .content {
     flex: 1;
+    min-height: 0;
+    /* critical for flexbox scrolling */
     padding: 32px;
     overflow-y: auto;
 }
